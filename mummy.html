@@ -1,0 +1,759 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rosse Gold | Handcrafted Luxury Diamond Jewellery by Payal</title>
+    <meta name="description" content="Discover bespoke luxury diamond jewellery handcrafted by Payal in Surat, Gujarat. Certified diamonds, hallmarked gold, and timeless bridal collections.">
+    <meta name="keywords" content="Rosse Gold, Diamond Jewellery, Payal, Surat Diamonds, Luxury Jewellery, Solitaire Rings, Bridal Jewellery, Mangalsutra">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Custom Stylesheet -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Custom Luxury Glow Cursor -->
+    <div class="custom-cursor" id="customCursor"></div>
+    <div class="cursor-dot" id="cursorDot"></div>
+
+    <!-- Top Announcement Bar -->
+    <div class="announcement-bar">
+        <p><i class="fa-solid fa-gem"></i> Bespoke Diamond Consultations Available in Surat &nbsp;|&nbsp; 100% Certified Diamonds & BIS Hallmarked Gold</p>
+    </div>
+
+    <!-- Navigation Header -->
+    <header class="header" id="header">
+        <div class="container header-container">
+            <a href="#hero" class="logo-link">
+                <img src="image_3b1324.png" alt="Rosse Gold Diamond Jewellery by Payal Logo" class="brand-logo">
+            </a>
+
+            <nav class="nav-menu" id="navMenu">
+                <ul class="nav-list">
+                    <li><a href="#hero" class="nav-link active">Home</a></li>
+                    <li><a href="#collections" class="nav-link">Collections</a></li>
+                    <li><a href="#shop" class="nav-link">Shop</a></li>
+                    <li><a href="#customization" class="nav-link">Customization</a></li>
+                    <li><a href="#about" class="nav-link">About</a></li>
+                    <li><a href="#testimonials" class="nav-link">Testimonials</a></li>
+                    <li><a href="#contact" class="nav-link">Contact</a></li>
+                </ul>
+            </nav>
+
+            <div class="nav-actions">
+                <button class="icon-btn" id="searchBtn" aria-label="Search">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                </button>
+                <button class="icon-btn" id="wishlistBtn" aria-label="Wishlist">
+                    <i class="fa-regular fa-heart"></i>
+                    <span class="badge" id="wishlistCount">0</span>
+                </button>
+                <button class="icon-btn" id="cartBtn" aria-label="Shopping Cart">
+                    <i class="fa-solid fa-bag-shopping"></i>
+                    <span class="badge" id="cartCount">0</span>
+                </button>
+                <button class="hamburger-menu" id="hamburgerBtn" aria-label="Toggle Navigation">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Search Popup Modal -->
+    <div class="search-modal" id="searchModal">
+        <div class="search-modal-content">
+            <button class="close-modal" id="closeSearch">&times;</button>
+            <h3>Find Your Perfect Diamond</h3>
+            <div class="search-input-wrapper">
+                <input type="text" id="searchInput" placeholder="Search for Solitaires, Necklaces, Bridal Sets...">
+                <button class="search-submit"><i class="fa-solid fa-arrow-right"></i></button>
+            </div>
+            <div class="popular-searches">
+                <span>Popular:</span>
+                <a href="#shop" class="tag">Solitaire Ring</a>
+                <a href="#shop" class="tag">Bridal Choker</a>
+                <a href="#shop" class="tag">Tennis Bracelet</a>
+                <a href="#shop" class="tag">Diamond Mangalsutra</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Side Cart Drawer -->
+    <div class="cart-drawer-overlay" id="cartOverlay"></div>
+    <aside class="cart-drawer" id="cartDrawer">
+        <div class="cart-header">
+            <h3>Your Selected Jewels</h3>
+            <button class="close-cart" id="closeCart">&times;</button>
+        </div>
+        <div class="cart-body" id="cartBody">
+            <div class="empty-cart-msg">
+                <i class="fa-solid fa-gem"></i>
+                <p>Your luxury cart is empty</p>
+                <a href="#shop" class="btn btn-gold btn-sm close-cart-btn">Explore Collections</a>
+            </div>
+        </div>
+        <div class="cart-footer" id="cartFooter">
+            <div class="cart-subtotal">
+                <span>Subtotal:</span>
+                <span id="cartSubtotalVal">₹0</span>
+            </div>
+            <p class="tax-note">Complimentary insured shipping across India & international courier options.</p>
+            <button class="btn btn-gold btn-full" id="checkoutBtn">Proceed to Bespoke Checkout</button>
+        </div>
+    </aside>
+
+    <!-- Quick View Product Modal -->
+    <div class="quickview-modal" id="quickViewModal">
+        <div class="quickview-overlay" id="quickViewOverlay"></div>
+        <div class="quickview-content">
+            <button class="close-modal" id="closeQuickView">&times;</button>
+            <div class="quickview-grid">
+                <div class="quickview-image">
+                    <img id="qvImage" src="" alt="Jewellery Piece">
+                </div>
+                <div class="quickview-details">
+                    <span class="qv-category" id="qvCategory">Diamond Jewellery</span>
+                    <h2 class="qv-title" id="qvTitle">Product Title</h2>
+                    <div class="qv-price" id="qvPrice">₹0</div>
+                    <p class="qv-desc" id="qvDesc">Handcrafted in 18k BIS Hallmarked Rose Gold set with VVS-EF brilliant round certified diamonds.</p>
+                    <div class="qv-specifications">
+                        <div><i class="fa-solid fa-certificate"></i> <strong>Certification:</strong> IGI / GIA Certified</div>
+                        <div><i class="fa-solid fa-shield-halved"></i> <strong>Purity:</strong> 18K / 22K Hallmarked Gold</div>
+                        <div><i class="fa-solid fa-truck-fast"></i> <strong>Delivery:</strong> Express Insured Courier</div>
+                    </div>
+                    <div class="qv-actions">
+                        <button class="btn btn-gold" id="qvAddToCart"><i class="fa-solid fa-bag-shopping"></i> Add to Cart</button>
+                        <button class="btn btn-outline-gold" id="qvAddWishlist"><i class="fa-regular fa-heart"></i> Wishlist</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Appointment Modal -->
+    <div class="appointment-modal" id="appointmentModal">
+        <div class="appointment-overlay" id="appointmentOverlay"></div>
+        <div class="appointment-content">
+            <button class="close-modal" id="closeAppointment">&times;</button>
+            <div class="section-title text-center">
+                <span class="gold-subtitle">Private Consultation</span>
+                <h2>Book Your Private Diamond Viewing</h2>
+                <div class="divider"></div>
+            </div>
+            <form class="appointment-form" id="appointmentForm">
+                <div class="form-group">
+                    <input type="text" placeholder="Full Name" required>
+                </div>
+                <div class="form-group">
+                    <input type="tel" placeholder="Phone Number" required>
+                </div>
+                <div class="form-group">
+                    <input type="email" placeholder="Email Address" required>
+                </div>
+                <div class="form-group">
+                    <select required>
+                        <option value="" disabled selected>Consultation Type</option>
+                        <option value="surat-boutique">In-Person at Surat Boutique</option>
+                        <option value="virtual">Virtual Video Consultation</option>
+                        <option value="custom">Bespoke Bridal Customization</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <input type="date" required>
+                </div>
+                <div class="form-group">
+                    <textarea rows="3" placeholder="Tell us about your requirements or preferred designs..."></textarea>
+                </div>
+                <button type="submit" class="btn btn-gold btn-full">Confirm Private Appointment</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="hero-section" id="hero">
+        <canvas id="goldParticlesCanvas"></canvas>
+        <div class="hero-bg-overlay"></div>
+        <div class="hero-content">
+            <span class="hero-tagline">Exquisite Fine Jewellery from Surat</span>
+            <h1 class="hero-title">Crafting Timeless Diamond Elegance</h1>
+            <p class="hero-subtitle">Luxury handcrafted diamond jewellery designed for life's most unforgettable moments.</p>
+            <div class="hero-cta-group">
+                <a href="#collections" class="btn btn-gold">Explore Collection</a>
+                <button class="btn btn-outline-gold open-appointment-modal">Book Appointment</button>
+            </div>
+        </div>
+        <a href="#collections" class="scroll-indicator" aria-label="Scroll Down">
+            <span>Scroll</span>
+            <i class="fa-solid fa-chevron-down"></i>
+        </a>
+    </section>
+
+    <!-- Featured Collections -->
+    <section class="section collections-section" id="collections">
+        <div class="container">
+            <div class="section-title text-center">
+                <span class="gold-subtitle">Curated High Jewellery</span>
+                <h2>Featured Collections</h2>
+                <div class="divider"></div>
+            </div>
+
+            <div class="collections-grid">
+                <!-- 1. Diamond Rings -->
+                <div class="collection-card reveal">
+                    <div class="collection-img-box">
+                        <img src="https://images.unsplash.com/photo-1605100804763-247f67b3557e?auto=format&fit=crop&w=800&q=80" alt="Diamond Rings">
+                        <div class="card-overlay"></div>
+                    </div>
+                    <div class="collection-info">
+                        <h3>Diamond Rings</h3>
+                        <p>Statements of eternal devotion</p>
+                        <a href="#shop" class="link-btn">Discover <i class="fa-solid fa-arrow-right"></i></a>
+                    </div>
+                </div>
+
+                <!-- 2. Engagement Rings -->
+                <div class="collection-card reveal">
+                    <div class="collection-img-box">
+                        <img src="https://images.unsplash.com/photo-1603561591411-07134e71a2a9?auto=format&fit=crop&w=800&q=80" alt="Engagement Rings">
+                        <div class="card-overlay"></div>
+                    </div>
+                    <div class="collection-info">
+                        <h3>Engagement Rings</h3>
+                        <p>Where your story begins</p>
+                        <a href="#shop" class="link-btn">Discover <i class="fa-solid fa-arrow-right"></i></a>
+                    </div>
+                </div>
+
+                <!-- 3. Bridal Jewellery -->
+                <div class="collection-card reveal">
+                    <div class="collection-img-box">
+                        <img src="https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?auto=format&fit=crop&w=800&q=80" alt="Bridal Jewellery">
+                        <div class="card-overlay"></div>
+                    </div>
+                    <div class="collection-info">
+                        <h3>Bridal Jewellery</h3>
+                        <p>Royal heritage for your big day</p>
+                        <a href="#shop" class="link-btn">Discover <i class="fa-solid fa-arrow-right"></i></a>
+                    </div>
+                </div>
+
+                <!-- 4. Necklaces -->
+                <div class="collection-card reveal">
+                    <div class="collection-img-box">
+                        <img src="https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?auto=format&fit=crop&w=800&q=80" alt="Necklaces">
+                        <div class="card-overlay"></div>
+                    </div>
+                    <div class="collection-info">
+                        <h3>Necklaces</h3>
+                        <p>Graceful cascades of light</p>
+                        <a href="#shop" class="link-btn">Discover <i class="fa-solid fa-arrow-right"></i></a>
+                    </div>
+                </div>
+
+                <!-- 5. Bracelets -->
+                <div class="collection-card reveal">
+                    <div class="collection-img-box">
+                        <img src="https://images.unsplash.com/photo-1611591475179-62cd34eb95b0?auto=format&fit=crop&w=800&q=80" alt="Bracelets">
+                        <div class="card-overlay"></div>
+                    </div>
+                    <div class="collection-info">
+                        <h3>Bracelets</h3>
+                        <p>Sophisticated wrist radiance</p>
+                        <a href="#shop" class="link-btn">Discover <i class="fa-solid fa-arrow-right"></i></a>
+                    </div>
+                </div>
+
+                <!-- 6. Earrings -->
+                <div class="collection-card reveal">
+                    <div class="collection-img-box">
+                        <img src="https://images.unsplash.com/photo-1630019852942-f89202989a59?auto=format&fit=crop&w=800&q=80" alt="Earrings">
+                        <div class="card-overlay"></div>
+                    </div>
+                    <div class="collection-info">
+                        <h3>Earrings</h3>
+                        <p>Refined sparkle for every silhouette</p>
+                        <a href="#shop" class="link-btn">Discover <i class="fa-solid fa-arrow-right"></i></a>
+                    </div>
+                </div>
+
+                <!-- 7. Mangalsutra -->
+                <div class="collection-card reveal">
+                    <div class="collection-img-box">
+                        <img src="https://images.unsplash.com/photo-1602751584552-8ba73aad10e1?auto=format&fit=crop&w=800&q=80" alt="Mangalsutra">
+                        <div class="card-overlay"></div>
+                    </div>
+                    <div class="collection-info">
+                        <h3>Mangalsutra</h3>
+                        <p>Sacred bonds infused with modern luxury</p>
+                        <a href="#shop" class="link-btn">Discover <i class="fa-solid fa-arrow-right"></i></a>
+                    </div>
+                </div>
+
+                <!-- 8. Solitaires -->
+                <div class="collection-card reveal">
+                    <div class="collection-img-box">
+                        <img src="https://images.unsplash.com/photo-1601121141461-9d6647bca1ed?auto=format&fit=crop&w=800&q=80" alt="Solitaires">
+                        <div class="card-overlay"></div>
+                    </div>
+                    <div class="collection-info">
+                        <h3>Solitaires</h3>
+                        <p>Pure brilliance of solitary perfection</p>
+                        <a href="#shop" class="link-btn">Discover <i class="fa-solid fa-arrow-right"></i></a>
+                    </div>
+                </div>
+
+                <!-- 9. Daily Wear -->
+                <div class="collection-card reveal">
+                    <div class="collection-img-box">
+                        <img src="https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?auto=format&fit=crop&w=800&q=80" alt="Daily Wear">
+                        <div class="card-overlay"></div>
+                    </div>
+                    <div class="collection-info">
+                        <h3>Daily Wear</h3>
+                        <p>Subtle opulence for everyday life</p>
+                        <a href="#shop" class="link-btn">Discover <i class="fa-solid fa-arrow-right"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- New Arrivals / Shop Grid -->
+    <section class="section shop-section" id="shop">
+        <div class="container">
+            <div class="section-title text-center">
+                <span class="gold-subtitle">Handcrafted Masterpieces</span>
+                <h2>New Arrivals</h2>
+                <div class="divider"></div>
+            </div>
+
+            <!-- Category Filter Tabs -->
+            <div class="filter-tabs">
+                <button class="filter-btn active" data-filter="all">All Designs</button>
+                <button class="filter-btn" data-filter="rings">Rings</button>
+                <button class="filter-btn" data-filter="necklaces">Necklaces</button>
+                <button class="filter-btn" data-filter="earrings">Earrings</button>
+                <button class="filter-btn" data-filter="bracelets">Bracelets</button>
+                <button class="filter-btn" data-filter="bridal">Bridal & Mangalsutra</button>
+            </div>
+
+            <div class="products-grid" id="productsGrid">
+                <!-- Dynamic product cards populated via JS or rendered for SSR -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Best Sellers Slider -->
+    <section class="section bestsellers-section">
+        <div class="container">
+            <div class="section-title text-center">
+                <span class="gold-subtitle">Patron Favorites</span>
+                <h2>Best Sellers Carousel</h2>
+                <div class="divider"></div>
+            </div>
+
+            <div class="carousel-container">
+                <button class="carousel-arrow prev-arrow" id="prevSlide"><i class="fa-solid fa-chevron-left"></i></button>
+                <div class="carousel-track-wrapper">
+                    <div class="carousel-track" id="bestsellersTrack">
+                        <!-- Best seller product slides injected via JS -->
+                    </div>
+                </div>
+                <button class="carousel-arrow next-arrow" id="nextSlide"><i class="fa-solid fa-chevron-right"></i></button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Choose Rosse Gold -->
+    <section class="section why-section" id="why-us">
+        <div class="container">
+            <div class="section-title text-center">
+                <span class="gold-subtitle">Unmatched Excellence</span>
+                <h2>Why Choose Rosse Gold</h2>
+                <div class="divider"></div>
+            </div>
+
+            <div class="why-grid">
+                <div class="why-card reveal">
+                    <div class="why-icon"><i class="fa-solid fa-award"></i></div>
+                    <h3>Hallmarked Jewellery</h3>
+                    <p>Every creation is crafted in 100% BIS Hallmarked 18K & 22K pure gold for guaranteed authenticity.</p>
+                </div>
+                <div class="why-card reveal">
+                    <div class="why-icon"><i class="fa-solid fa-gem"></i></div>
+                    <h3>Certified Diamonds</h3>
+                    <p>We source only conflict-free VVS-EF natural diamonds certified by renowned labs like IGI & GIA.</p>
+                </div>
+                <div class="why-card reveal">
+                    <div class="why-icon"><i class="fa-solid fa-hand-holding-heart"></i></div>
+                    <h3>Expert Craftsmanship</h3>
+                    <p>Directly from Surat, the world's diamond capital, meticulously handcrafted by master artisans.</p>
+                </div>
+                <div class="why-card reveal">
+                    <div class="why-icon"><i class="fa-solid fa-compass-drafting"></i></div>
+                    <h3>Bespoke Customization</h3>
+                    <p>Transform your dream designs into reality with personalized 3D CAD modeling & custom diamond selection.</p>
+                </div>
+                <div class="why-card reveal">
+                    <div class="why-icon"><i class="fa-solid fa-shield-heart"></i></div>
+                    <h3>Lifetime Service</h3>
+                    <p>Complimentary cleaning, polish, diamond tightening, and lifetime maintenance support for your pieces.</p>
+                </div>
+                <div class="why-card reveal">
+                    <div class="why-icon"><i class="fa-solid fa-box-open"></i></div>
+                    <h3>Premium Packaging</h3>
+                    <p>Delivered in signature velvet luxury royal boxes, accompanied by certificates and velvet care bags.</p>
+                </div>
+            </div>
+
+            <!-- Stats counter -->
+            <div class="stats-counter-bar">
+                <div class="stat-item">
+                    <h3 class="counter-num" data-target="100">0</h3>
+                    <p>% Hallmarked & Certified</p>
+                </div>
+                <div class="stat-item">
+                    <h3 class="counter-num" data-target="15">0</h3>
+                    <p>Years of Diamond Legacy</p>
+                </div>
+                <div class="stat-item">
+                    <h3 class="counter-num" data-target="12000">0</h3>
+                    <p>Delighted Global Clients</p>
+                </div>
+                <div class="stat-item">
+                    <h3 class="counter-num" data-target="500">0</h3>
+                    <p>Unique Design Creations</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Meet Payal / Founder Story -->
+    <section class="section founder-section" id="about">
+        <div class="container">
+            <div class="founder-split-layout">
+                <div class="founder-image-wrapper reveal-left">
+                    <div class="gold-frame">
+                        <img src="image_3b1340.jpg" alt="Payal - Founder of Rosse Gold Diamond Jewellery">
+                    </div>
+                    <div class="founder-badge">
+                        <i class="fa-solid fa-crown"></i>
+                        <span>Founder & Visionary</span>
+                    </div>
+                </div>
+
+                <div class="founder-text-wrapper reveal-right">
+                    <span class="gold-subtitle">About The Founder</span>
+                    <h2>Meet Payal</h2>
+                    <p class="founder-quote">"Jewellery is not merely an accessory; it is a canvas of your memories, a tangible echo of love, and a legacy that outlasts time."</p>
+                    <div class="founder-body">
+                        <p>In the heart of Surat—the world’s epicenter of diamond artistry—Payal founded <strong>Rosse Gold</strong> with a singular, timeless vision: to translate life’s deepest emotions and milestones into extraordinary, handcrafted diamond jewellery.</p>
+                        <p>With an unwavering eye for brilliance and an innate passion for bespoke perfection, Payal personally oversees every creation. From hand-selecting individual VVS-EF diamonds to perfecting every curve with skilled Surat artisans, her dedication ensures that every piece radiates unparalleled elegance, trust, and luxury.</p>
+                        <p>Her design philosophy effortlessly merges royal Indian heritage with sleek modern sophistication, giving every woman a piece that feels tailored, royal, and forever captivating.</p>
+                    </div>
+                    <div class="signature-box">
+                        <span class="signature-text">Payal</span>
+                        <span class="signature-title">Founder & Chief Designer, Rosse Gold</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Custom Jewellery Section -->
+    <section class="section custom-section" id="customization">
+        <div class="container">
+            <div class="custom-card-wrapper">
+                <div class="custom-content">
+                    <span class="gold-subtitle">Bespoke Design Experience</span>
+                    <h2>Craft Your Custom Dream Piece</h2>
+                    <p>Have a vision of a unique engagement ring, a family heirloom redesign, or a bridal set that reflects your individuality? Let Payal and our master craftsmen turn your imagination into a certified diamond reality.</p>
+                    
+                    <div class="custom-steps">
+                        <div class="step-item">
+                            <span class="step-num">01</span>
+                            <h4>Consultation & Idea</h4>
+                            <p>Share sketches, inspirations, or talk directly with Payal.</p>
+                        </div>
+                        <div class="step-item">
+                            <span class="step-num">02</span>
+                            <h4>3D CAD & Diamond Selection</h4>
+                            <p>Review 3D renders and pick certified diamonds.</p>
+                        </div>
+                        <div class="step-item">
+                            <span class="step-num">03</span>
+                            <h4>Artisanal Crafting</h4>
+                            <p>Hand-set in Surat with precision goldwork.</p>
+                        </div>
+                    </div>
+
+                    <div class="custom-cta-group">
+                        <button class="btn btn-gold open-appointment-modal">Book Consultation</button>
+                        <a href="#contact" class="btn btn-outline-gold">Enquire Now</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="section testimonials-section" id="testimonials">
+        <div class="container">
+            <div class="section-title text-center">
+                <span class="gold-subtitle">Words From Our Patrons</span>
+                <h2>Client Stories</h2>
+                <div class="divider"></div>
+            </div>
+
+            <div class="testimonials-grid">
+                <div class="testimonial-card reveal">
+                    <div class="rating-stars">
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                    </div>
+                    <p class="quote-text">"Payal crafted my dream bridal choker and custom solitaire ring for my wedding. The craftsmanship and diamond clarity exceeded everything I imagined. Rosse Gold has gained a patron for life!"</p>
+                    <div class="client-info">
+                        <h4>Ananya Shah</h4>
+                        <span>Mumbai • Custom Bridal Client</span>
+                    </div>
+                </div>
+
+                <div class="testimonial-card reveal">
+                    <div class="rating-stars">
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                    </div>
+                    <p class="quote-text">"Buying high jewellery online can feel nerve-wracking, but the team at Rosse Gold was incredible. Video consultations, full IGI certificates, and the packaging was pure luxury."</p>
+                    <div class="client-info">
+                        <h4>Ria Patel</h4>
+                        <span>Surat • Solitaire Ring</span>
+                    </div>
+                </div>
+
+                <div class="testimonial-card reveal">
+                    <div class="rating-stars">
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                    </div>
+                    <p class="quote-text">"The modern diamond mangalsutra design created by Payal is stunning and perfect for daily office wear as well as grand functions. Authentic gold purity and brilliant diamonds."</p>
+                    <div class="client-info">
+                        <h4>Meera Joshi</h4>
+                        <span>Ahmedabad • Diamond Mangalsutra</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Instagram Feed Section -->
+    <section class="section instagram-section">
+        <div class="container text-center">
+            <span class="gold-subtitle">Follow Our Journey</span>
+            <h2>@rossegoldbypayal</h2>
+            <p class="insta-sub">Tag us on Instagram to be featured in our royal gallery.</p>
+            <a href="https://instagram.com/rossegoldbypayal" target="_blank" rel="noopener" class="btn btn-outline-gold btn-sm insta-btn">
+                <i class="fa-brands fa-instagram"></i> Follow on Instagram
+            </a>
+
+            <div class="insta-grid">
+                <div class="insta-item">
+                    <img src="https://images.unsplash.com/photo-1605100804763-247f67b3557e?auto=format&fit=crop&w=600&q=80" alt="Instagram Post">
+                    <div class="insta-overlay"><i class="fa-brands fa-instagram"></i></div>
+                </div>
+                <div class="insta-item">
+                    <img src="https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?auto=format&fit=crop&w=600&q=80" alt="Instagram Post">
+                    <div class="insta-overlay"><i class="fa-brands fa-instagram"></i></div>
+                </div>
+                <div class="insta-item">
+                    <img src="https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?auto=format&fit=crop&w=600&q=80" alt="Instagram Post">
+                    <div class="insta-overlay"><i class="fa-brands fa-instagram"></i></div>
+                </div>
+                <div class="insta-item">
+                    <img src="https://images.unsplash.com/photo-1611591475179-62cd34eb95b0?auto=format&fit=crop&w=600&q=80" alt="Instagram Post">
+                    <div class="insta-overlay"><i class="fa-brands fa-instagram"></i></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="section contact-section" id="contact">
+        <div class="container">
+            <div class="section-title text-center">
+                <span class="gold-subtitle">Get In Touch</span>
+                <h2>Visit Or Connect With Us</h2>
+                <div class="divider"></div>
+            </div>
+
+            <div class="contact-grid">
+                <!-- Contact Info Box -->
+                <div class="contact-info-card reveal-left">
+                    <h3>Rosse Gold Diamond Boutique</h3>
+                    <p>Experience our haute joaillerie in person or schedule a private virtual presentation with Payal.</p>
+                    
+                    <div class="contact-details">
+                        <div class="c-detail-item">
+                            <i class="fa-solid fa-location-dot"></i>
+                            <div>
+                                <strong>Location</strong>
+                                <p>Surat, Gujarat, India - 395007</p>
+                            </div>
+                        </div>
+
+                        <div class="c-detail-item">
+                            <i class="fa-solid fa-phone"></i>
+                            <div>
+                                <strong>Phone & WhatsApp</strong>
+                                <p><a href="tel:+919925241000">+91 99252 41000</a></p>
+                            </div>
+                        </div>
+
+                        <div class="c-detail-item">
+                            <i class="fa-solid fa-envelope"></i>
+                            <div>
+                                <strong>Email Address</strong>
+                                <p><a href="mailto:appy.k1154@gmail.com">appy.k1154@gmail.com</a></p>
+                            </div>
+                        </div>
+
+                        <div class="c-detail-item">
+                            <i class="fa-brands fa-instagram"></i>
+                            <div>
+                                <strong>Instagram</strong>
+                                <p><a href="https://instagram.com/rossegoldbypayal" target="_blank" rel="noopener">@rossegoldbypayal</a></p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Map Placeholder / Frame -->
+                    <div class="map-wrapper">
+                        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d119066.41709411993!2d72.75225624792015!3d21.159340293121332!2m3!1f0!1f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3be04e59411d1563%3A0xfe4558290938b042!2sSurat%2C%20Gujarat!5e0!3m2!1sen!2sin!4v1700000000000!5m2!1sen!2sin" width="100%" height="180" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Rosse Gold Surat Location"></iframe>
+                    </div>
+                </div>
+
+                <!-- Contact Form -->
+                <div class="contact-form-card reveal-right">
+                    <h3>Send An Enquiry</h3>
+                    <form id="contactForm">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="contactName">Full Name</label>
+                                <input type="text" id="contactName" placeholder="e.g. Sonal Mehta" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="contactPhone">Phone Number</label>
+                                <input type="tel" id="contactPhone" placeholder="e.g. +91 98765 43210" required>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="contactEmail">Email Address</label>
+                            <input type="email" id="contactEmail" placeholder="e.g. sonal@example.com" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="contactSubject">Subject / Interest</label>
+                            <select id="contactSubject">
+                                <option value="Bespoke Custom Design">Bespoke Custom Design</option>
+                                <option value="Bridal Jewellery Booking">Bridal Jewellery Booking</option>
+                                <option value="Solitaire Diamond Consultation">Solitaire Diamond Consultation</option>
+                                <option value="General Enquiry">General Enquiry</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="contactMessage">Your Message</label>
+                            <textarea id="contactMessage" rows="4" placeholder="Tell us about the design, occasion, or budget range you have in mind..." required></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-gold btn-full">Send Message</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-top">
+                <div class="footer-col brand-col">
+                    <img src="image_3b1324.png" alt="Rosse Gold Logo" class="footer-logo">
+                    <p>Rosse Gold Diamond Jewellery by Payal embodies royal elegance, certified diamond excellence, and bespoke perfection from Surat, Gujarat.</p>
+                    <div class="social-links">
+                        <a href="https://instagram.com/rossegoldbypayal" target="_blank" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+                        <a href="https://wa.me/919925241000" target="_blank" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+                        <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+                        <a href="#" aria-label="Pinterest"><i class="fa-brands fa-pinterest-p"></i></a>
+                    </div>
+                </div>
+
+                <div class="footer-col">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="#hero">Home</a></li>
+                        <li><a href="#about">About Founder</a></li>
+                        <li><a href="#customization">Bespoke Process</a></li>
+                        <li><a href="#testimonials">Client Stories</a></li>
+                        <li><a href="#contact">Visit Boutique</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h4>Collections</h4>
+                    <ul>
+                        <li><a href="#shop">Diamond Rings</a></li>
+                        <li><a href="#shop">Bridal Chokers</a></li>
+                        <li><a href="#shop">Tennis Bracelets</a></li>
+                        <li><a href="#shop">Solitaires</a></li>
+                        <li><a href="#shop">Modern Mangalsutra</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h4>Newsletter</h4>
+                    <p>Subscribe to receive private invitations to new diamond collection launches.</p>
+                    <form class="newsletter-form" id="newsletterForm">
+                        <input type="email" placeholder="Enter your email" required>
+                        <button type="submit" aria-label="Subscribe"><i class="fa-solid fa-paper-plane"></i></button>
+                    </form>
+                    <span class="hallmark-text"><i class="fa-solid fa-shield-halved"></i> 100% Certified Diamond Guarantee</span>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; 2026 Rosse Gold Diamond Jewellery by Payal. All Rights Reserved. Crafted with passion in Surat, India.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Floating WhatsApp Button -->
+    <a href="https://wa.me/919925241000?text=Hello%20Rosse%20Gold%2C%20I%20would%20like%20to%20enquire%20about%20your%20diamond%20jewellery%20collections." class="whatsapp-float" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">
+        <i class="fa-brands fa-whatsapp"></i>
+        <span class="whatsapp-tooltip">Chat with Payal</span>
+    </a>
+
+    <!-- Back to Top Button -->
+    <button class="back-to-top" id="backToTop" aria-label="Back to top">
+        <i class="fa-solid fa-chevron-up"></i>
+    </button>
+
+    <!-- Custom Script -->
+    <script src="script.js"></script>
+</body>
+</html>
